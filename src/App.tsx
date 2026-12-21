@@ -12,7 +12,6 @@ import {
   Flame,
   Heart,
   Users,
-  X,
 } from 'lucide-react';
 import { AmbientIntroAudio } from './components/AmbientIntroAudio';
 import { CreatorCreditFooter } from './components/CreatorCreditFooter';
@@ -20,6 +19,8 @@ import { KhmerKeyboard } from './components/KhmerKeyboard';
 import { KhmerTitleLockup } from './components/KhmerTitleLockup';
 import { LanternCanvas, LanternCanvasHandle } from './components/LanternCanvas';
 import { PlayerRegistrationGate } from './components/PlayerRegistrationGate';
+import { PlayersRegistryModal } from './components/PlayersRegistryModal';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { SprintPracticeView } from './components/SprintPracticeView';
 import {
   getNextKeyHint,
@@ -570,8 +571,8 @@ export default function App() {
   );
 
   const handleProfileSubmit = useCallback((profile: PlayerProfile) => {
-    saveActivePlayer(profile);
-    setPlayerProfile(profile);
+    const saved = saveActivePlayer(profile);
+    setPlayerProfile(saved);
     setPlayerRegistry(loadPlayerRegistry());
     setEditingProfile(false);
     soundEngine.unlock();
@@ -645,6 +646,7 @@ export default function App() {
                   </span>
                 </div>
               )}
+              <PWAInstallButton />
               <button
                 type="button"
                 onClick={() => {
@@ -754,54 +756,15 @@ export default function App() {
         </div>
       )}
 
-      {/* ==================== REGISTERED PLAYERS LIST MODAL ==================== */}
+      {/* ==================== REGISTERED PLAYERS LIST & OWNER STATS MODAL ==================== */}
       {showRegistryModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060b14]/70 px-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#f2be63]/28 bg-[#0f1929] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.65)]">
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
-              <div>
-                <h3 className="font-moul text-lg text-[#f7e8c8]">បញ្ជីអ្នកចុះឈ្មោះ</h3>
-                <p className="text-xs text-[#9aa8be] font-khmer mt-0.5">
-                  សរុប {playerRegistry.length} នាក់ (ឈ្មោះ · ភេទ · ទីតាំង)
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowRegistryModal(false)}
-                aria-label="Close"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 text-[#cfd8e6] hover:bg-white/10 cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="mt-3 max-h-[300px] overflow-y-auto divide-y divide-white/[0.07]">
-              {playerRegistry.length === 0 ? (
-                <p className="py-6 text-center text-sm text-[#9aa8be] font-khmer">
-                  មិនទាន់មានអ្នកចុះឈ្មោះនៅឡើយទេ
-                </p>
-              ) : (
-                playerRegistry.map((p, idx) => (
-                  <div
-                    key={p.id}
-                    className="flex items-center justify-between gap-3 py-2.5 text-sm font-khmer"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="font-telemetry text-xs text-[#f2be63] w-5 shrink-0">
-                        {idx + 1}.
-                      </span>
-                      <span className="text-[#fff6df] font-medium truncate">{p.name}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-xs text-[#aeb8c9] shrink-0">
-                      <span>{p.gender}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="max-w-[130px] truncate">{p.location}</span>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
+        <PlayersRegistryModal
+          players={playerRegistry}
+          activePlayerId={playerProfile?.id}
+          onPlayersChange={setPlayerRegistry}
+          onActiveProfileEdited={setPlayerProfile}
+          onClose={() => setShowRegistryModal(false)}
+        />
       )}
 
       {/* ==================== ACTIVE PLAY HUD & ARENA ==================== */}

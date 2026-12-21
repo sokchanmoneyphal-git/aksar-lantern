@@ -3,6 +3,7 @@ import { ArrowRight, MapPin, User } from 'lucide-react';
 import { PlayerGender, PlayerProfile } from '../game/types';
 import { CreatorCreditFooter } from './CreatorCreditFooter';
 import { KhmerTitleLockup } from './KhmerTitleLockup';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const CAMBODIA_PROVINCES = [
   'រាជធានីភ្នំពេញ',
@@ -92,6 +93,9 @@ export const PlayerRegistrationGate: React.FC<PlayerRegistrationGateProps> = ({
 
   return (
     <div className="relative z-30 flex h-full w-full flex-col justify-between overflow-y-auto no-scrollbar safe-pt safe-pb safe-px px-5 py-6 sm:px-12 sm:py-9">
+      <div className="flex w-full max-w-[1160px] mx-auto justify-end pb-2">
+        <PWAInstallButton />
+      </div>
       <div className="flex flex-1 flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-12 my-auto max-w-[1160px] w-full mx-auto">
         {/* Left serene branding over open sky */}
         <div className="hidden lg:flex flex-col items-start max-w-[460px]">

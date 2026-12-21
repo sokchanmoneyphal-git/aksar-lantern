@@ -1,0 +1,30 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#27344D"/>
+      <stop offset="100%" stop-color="#0D1522"/>
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFE8A6" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#F2B455" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#C9643B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silkBody" x1="256" y1="136" x2="256" y2="376" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2CC"/>
+      <stop offset="52%" stop-color="#F2B653"/>
+      <stop offset="100%" stop-color="#C9653B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGlow)"/>
+  <circle cx="256" cy="248" r="184" fill="url(#lanternGlow)" opacity="0.5"/>
+  <line x1="256" y1="68" x2="256" y2="112" stroke="#F2BE63" stroke-width="10" stroke-linecap="round"/>
+  <path d="M204 128C222 104 290 104 308 128L324 146H188L204 128Z" fill="#2A2024" stroke="#F2BE63" stroke-width="8"/>
+  <path d="M180 146C140 206 140 306 180 366H332C372 306 372 206 332 146H180Z" fill="url(#silkBody)" stroke="#FFE5A8" stroke-width="7"/>
+  <path d="M256 146V366" stroke="#A6502E" stroke-opacity="0.45" stroke-width="6"/>
+  <path d="M218 146C196 206 196 306 218 366" stroke="#A6502E" stroke-opacity="0.38" stroke-width="5"/>
+  <path d="M294 146C316 206 316 306 294 366" stroke="#A6502E" stroke-opacity="0.38" stroke-width="5"/>
+  <path d="M256 206L290 256L256 306L222 256L256 206Z" fill="#FFF7DE" fill-opacity="0.9" stroke="#9E4A2C" stroke-opacity="0.55" stroke-width="5"/>
+  <path d="M188 366H324L310 388H202L188 366Z" fill="#2A2024" stroke="#F2BE63" stroke-width="8"/>
+  <line x1="256" y1="388" x2="256" y2="438" stroke="#F2BE63" stroke-width="10" stroke-linecap="round"/>
+  <path d="M238 424L256 462L274 424" fill="#E87654"/>
+</svg>

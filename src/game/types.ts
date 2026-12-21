@@ -85,5 +85,7 @@ export interface PlayerProfile {
   gender: PlayerGender;
   location: string;
   registeredAt: string;
+  lastSeenAt?: string;
+  playCount?: number;
 }
 

@@ -21,7 +21,7 @@ export const CreatorCreditFooter: React.FC<CreatorCreditFooterProps> = ({ compac
       <div className="flex flex-col leading-snug text-left">
         <span className="text-[11.5px] sm:text-[12.5px] font-khmer text-[#f7f2e8]">
           អ្នករៀបចំសរសេរកូដរៀបចំកម្មវិធីនេះឡើងដោយ ៖{' '}
-          <strong className="font-semibold text-[#ffd98a]">និស្សិតឈ្មោះ ផល សុខច័ន្ទមុនី</strong>
+          <strong className="font-semibold text-[#ffd98a]">និស្សិតឈ្មោះ ផល សុខចាន់មុន្នី</strong>
         </span>
         <span className="text-[10.5px] sm:text-[11.5px] font-khmer text-[#b9c5d6]">
           ជាសិស្ស IT Programming នៅវិទ្យាស្ថានពហុបច្ចេកទេសជាតិកម្ពុជា (NPIC)
