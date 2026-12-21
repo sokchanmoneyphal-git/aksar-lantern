@@ -6,6 +6,7 @@ import {
 } from '../game/khmerKeyboard';
 import { PRACTICE_LESSONS } from '../game/khmerWords';
 import { GameMode, KhmerWordEntry, PracticeLessonId } from '../game/types';
+import { ChuonNathTribute } from './ChuonNathTribute';
 
 interface SprintPracticeViewProps {
   mode: GameMode;
@@ -44,10 +45,13 @@ export const SprintPracticeView: React.FC<SprintPracticeViewProps> = ({
   const codePoints = Array.from(currentWord.km);
 
   return (
-    <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-3 sm:px-6 pt-2 sm:pt-6 pb-2 sm:pb-4 pointer-events-none overflow-y-auto no-scrollbar">
+    <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-3 sm:px-6 pt-2 sm:pt-4 pb-2 sm:pb-4 pointer-events-none overflow-y-auto no-scrollbar">
+      {/* Respectful portrait & engraved Khmer inscription placed above the typing stage */}
+      <ChuonNathTribute variant="compact" className="mb-3 sm:mb-4 w-full max-w-[540px]" />
+
       {/* Lesson selector strip for Key Practice mode */}
       {mode === 'practice' && (
-        <div className="mb-3 sm:mb-6 flex max-w-full flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar rounded-xl border border-[#f2be63]/20 bg-[#0d1624]/82 p-1 pointer-events-auto">
+        <div className="mb-3 sm:mb-5 flex max-w-full flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar rounded-xl border border-[#f2be63]/20 bg-[#0d1624]/82 p-1 pointer-events-auto">
           {PRACTICE_LESSONS.map((lesson) => {
             const active = lesson.id === lessonId;
             return (

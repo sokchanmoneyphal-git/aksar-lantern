@@ -71,16 +71,6 @@ export function KhmerTitleLockup() {
       <p className="max-w-md text-[15px] leading-relaxed text-[#d2d9e4]" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.7)' }}>
         Type illuminated Khmer words drifting across the Angkor twilight pond. Supports both native Khmer keyboards and direct English QWERTY-to-NiDA typing.
       </p>
-
-      {/* Respectful tribute to Samdech Preah Maha Sumedhādhipati Chuon Nath */}
-      <div className="flex flex-col gap-0.5 pt-1 text-xs sm:text-[13px] font-khmer" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.75)' }}>
-        <span className="font-semibold text-[#ffd98a]">
-          រំលឹកគុណ ៖ សម្ដេចព្រះមហាសុមេធាធិបតី ជួន ណាត
-        </span>
-        <span className="text-[#c7d1e0]">
-          ដើម្បីថែរក្សា និងលើកស្ទួយអក្សរសាស្ត្រជាតិខ្មែរ
-        </span>
-      </div>
     </div>
   );
 }

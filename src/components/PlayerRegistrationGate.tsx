@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, MapPin, User } from 'lucide-react';
 import { PlayerGender, PlayerProfile } from '../game/types';
 import { CreatorCreditFooter } from './CreatorCreditFooter';
+import { KhmerInscription } from './KhmerInscription';
 import { KhmerTitleLockup } from './KhmerTitleLockup';
 import { PWAInstallButton } from './PWAInstallButton';
 
@@ -243,9 +244,11 @@ export const PlayerRegistrationGate: React.FC<PlayerRegistrationGateProps> = ({
         </div>
       </div>
 
-      {/* Bottom student creator credit + NPIC logo */}
-      <div className="mt-6 flex w-full justify-center lg:justify-start max-w-[1160px] mx-auto">
+      {/* Bottom student creator credit + NPIC logo on left, quiet stone inscription on right */}
+      <div className="mt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-3 w-full max-w-[1160px] mx-auto">
         <CreatorCreditFooter />
+        <KhmerInscription align="right" className="hidden lg:flex shrink-0" />
+        <KhmerInscription align="center" className="flex lg:hidden pt-1" />
       </div>
     </div>
   );

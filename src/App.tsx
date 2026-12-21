@@ -14,7 +14,9 @@ import {
   Users,
 } from 'lucide-react';
 import { AmbientIntroAudio } from './components/AmbientIntroAudio';
+import { ChuonNathTribute } from './components/ChuonNathTribute';
 import { CreatorCreditFooter } from './components/CreatorCreditFooter';
+import { KhmerInscription } from './components/KhmerInscription';
 import { KhmerKeyboard } from './components/KhmerKeyboard';
 import { KhmerTitleLockup } from './components/KhmerTitleLockup';
 import { LanternCanvas, LanternCanvasHandle } from './components/LanternCanvas';
@@ -672,8 +674,8 @@ export default function App() {
             </div>
           </div>
 
-          {/* Left negative-space hero lockup beside Angkor twilight horizon */}
-          <div className="flex max-w-[540px] flex-col items-start gap-6 sm:gap-7 my-auto py-4">
+          {/* Open left negative-space column — leaves Angkor Wat & sky 100% clear */}
+          <div className="flex w-full max-w-[540px] flex-col items-start gap-6 sm:gap-7 my-auto py-4">
             <KhmerTitleLockup />
 
             {/* Mode selector */}
@@ -742,15 +744,19 @@ export default function App() {
             </div>
           </div>
 
-          {/* Bottom row: Creator credit with NPIC logo + concise controls hint */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-2">
+          {/* Bottom row: Creator credit on left + quiet stone inscription & controls hint on right */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-2">
             <CreatorCreditFooter compact />
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#a5b2c6] shrink-0">
-              <span>Phone, Windows & Mac</span>
-              <span aria-hidden="true">·</span>
-              <span>Tab Switch</span>
-              <span aria-hidden="true">·</span>
-              <span>Esc Pause</span>
+            <div className="flex flex-col items-start lg:items-end gap-1.5 shrink-0">
+              <KhmerInscription align="right" className="hidden lg:flex" />
+              <KhmerInscription align="left" className="flex lg:hidden" />
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[#a5b2c6]">
+                <span>Phone, Windows & Mac</span>
+                <span aria-hidden="true">·</span>
+                <span>Tab Switch</span>
+                <span aria-hidden="true">·</span>
+                <span>Esc Pause</span>
+              </div>
             </div>
           </div>
         </div>
@@ -836,6 +842,13 @@ export default function App() {
                 </div>
               )}
             </div>
+
+            {/* Center top memorial plaque during Lantern Fall typing */}
+            {mode === 'lantern' && (
+              <div className="hidden xl:flex shrink-0">
+                <ChuonNathTribute variant="topbar" />
+              </div>
+            )}
 
             {/* Right cluster: compact interactive utility controls */}
             <div className="flex items-center gap-1 sm:gap-1.5 pointer-events-auto">
