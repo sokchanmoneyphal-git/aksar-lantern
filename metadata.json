@@ -1,0 +1,6 @@
+{
+  "name": "Aksar Lantern",
+  "description": "Interactive Khmer typing game with drifting sky lanterns over Angkor, timed temple sprints, guided NiDA keyboard practice, and dual QWERTY-to-Khmer input.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
